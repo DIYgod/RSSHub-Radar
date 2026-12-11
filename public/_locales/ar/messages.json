@@ -1,0 +1,167 @@
+{
+  "extensionDescription": {
+    "message": "اعثر بسهولة على خلاصات RSS وRSSHub واشترك فيها."
+  },
+  "about": {
+    "message": "حول"
+  },
+  "accessKey": {
+    "message": "مفتاح الوصول"
+  },
+  "accessKeyType": {
+    "message": "صيغة مفتاح الوصول"
+  },
+  "clickToSet": {
+    "message": "انقر للتعيين"
+  },
+  "configurationRequiredIfAccessKeysEnabled": {
+    "message": "الإعداد مطلوب فقط إذا كان مفتاح الوصول مفعّلًا في الخادم"
+  },
+  "copied": {
+    "message": "تم النسخ"
+  },
+  "copy": {
+    "message": "نسخ"
+  },
+  "currentPageRSS": {
+    "message": "RSS في الصفحة الحالية"
+  },
+  "currentPageRSSHub": {
+    "message": "RSSHub للصفحة الحالية"
+  },
+  "customRSSHubDomain": {
+    "message": "خادم RSSHub"
+  },
+  "currentSiteRSSHub": {
+    "message": "RSSHub للموقع الحالي"
+  },
+  "document": {
+    "message": "التوثيق"
+  },
+  "iWillUpdateAutomaticallyAndYouCan": {
+    "message": "سأتحدّث تلقائيًا، ويمكنك أيضًا"
+  },
+  "updating": {
+    "message": "جارٍ التحديث"
+  },
+  "updateNow": {
+    "message": "حدّث الآن"
+  },
+  "beforeUpdate": {
+    "message": "قبل التحديث"
+  },
+  "afterAutomaticUpdate": {
+    "message": "بعد التحديث التلقائي"
+  },
+  "fullRemoteUpdatesAreDisabledDueToBrowserLimitations": {
+    "message": "التحديثات الكاملة عن بُعد معطّلة بسبب قيود المتصفح"
+  },
+  "forMoreRulesJoinUs": {
+    "message": "لدعم المزيد من القواعد، <a target=\"_blank\" href=\"https://docs.rsshub.app/joinus/#quick-start\">انضم إلينا</a>!"
+  },
+  "general": {
+    "message": "عام"
+  },
+  "popupWindowHotKey": {
+    "message": "اختصار النافذة المنبثقة"
+  },
+  "joinRSSHub": {
+    "message": "انضم إلى <a href=\"https://docs.rsshub.app\" target=\"_blank\">RSSHub</a> لنجعل كل شيء قابلًا للاشتراك عبر RSS!"
+  },
+  "listOfRules": {
+    "message": "قائمة القواعد"
+  },
+  "localReader": {
+    "message": "القارئ المحلي"
+  },
+  "updateNotification": {
+    "message": "إشعار تحديث الإضافة"
+  },
+  "notificationsAndReminders": {
+    "message": "تذكير الشارة"
+  },
+  "RSSNotFound": {
+    "message": "لم يُعثر على RSS"
+  },
+  "rules": {
+    "message": "قواعد الرادار"
+  },
+  "manuallyUpdate": {
+    "message": "تحديث قواعد الرادار يدويًا"
+  },
+  "rulesUpdate": {
+    "message": "تحديث القواعد"
+  },
+  "settings": {
+    "message": "إعدادات الإضافة"
+  },
+  "RSSHubRelatedSettings": {
+    "message": "إعدادات RSSHub"
+  },
+  "quickSubscription": {
+    "message": "الاشتراك السريع"
+  },
+  "showCornerBadge": {
+    "message": "إظهار شارة الزاوية"
+  },
+  "updatedTimeAgo": {
+    "message": "مضى %{hours} ساعة و%{minutes} دقيقة منذ آخر تحديث"
+  },
+  "version": {
+    "message": "الإصدار"
+  },
+  "RSSHubRadarInfo": {
+    "message": "RSSHub Radar مشروع متفرّع من <a target=\"_blank\" href=\"https://docs.rsshub.app\">RSSHub</a> يساعدك على اكتشاف خلاصات RSS وRSSHub للموقع الحالي والاشتراك فيها بسرعة، والمشروع <a target=\"_blank\" href=\"https://github.com/DIYgod/RSSHub-Radar\">مفتوح المصدر</a> بترخيص AGPL-3.0 ومجاني تمامًا."
+  },
+  "sponsoredDevelopment": {
+    "message": "⭐️ ادعم RSSHub Radar: <a target=\"_blank\" href=\"https://docs.rsshub.app/sponsor\">https://docs.rsshub.app/sponsor</a>"
+  },
+  "updateLog": {
+    "message": "📝 سجل التحديثات"
+  },
+  "questionFeedback": {
+    "message": "🙋 الأسئلة والملاحظات"
+  },
+  "RSSHubDocumentation": {
+    "message": "🗞️ توثيق RSSHub: <a target=\"_blank\" href=\"https://docs.rsshub.app\">https://docs.rsshub.app</a>"
+  },
+  "fillInstanceDomain": {
+    "message": "يُرجى إدخال نطاق خادمك"
+  },
+  "totalNumberOfRules": {
+    "message": "العدد الإجمالي للقواعد"
+  },
+  "updateSuccessful": {
+    "message": "تم التحديث بنجاح"
+  },
+  "updateFailed": {
+    "message": "فشل التحديث"
+  },
+  "updateTip": {
+    "message": "يتم التحديث تلقائيًا كل ساعتين، ويمكنك أيضًا التحديث يدويًا."
+  },
+  "extensionInstallTip": {
+    "message": "🎉 تم تثبيت RSSHub Radar"
+  },
+  "extensionUpdateTip": {
+    "message": "🎉 تم تحديث RSSHub Radar"
+  },
+  "clickToViewChangeLog": {
+    "message": "انقر لعرض سجل التغييرات."
+  },
+  "remoteRulesUrl": {
+    "message": "رابط قواعد الرادار البعيدة"
+  },
+  "preview": {
+    "message": "معاينة"
+  },
+  "current": {
+    "message": "الحالي"
+  },
+  "paginationPrevious": {
+    "message": "السابق"
+  },
+  "paginationNext": {
+    "message": "التالي"
+  }
+}
