@@ -54,7 +54,7 @@
     "@egoist/tailwindcss-icons": "^1.9.2",
     "@ianvs/prettier-plugin-sort-imports": "4.7.1",
     "@tailwindcss/postcss": "^4.3.3",
-    "@types/chrome": "^0.3.7",
+    "@types/chrome": "^0.3.8",
     "@types/node": "26.6.6",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
