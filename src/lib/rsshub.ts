@@ -157,6 +157,15 @@ export function getPageRSSHub(data: {
           oriSources.forEach((source) => {
             // trimming `?` is necessary, since route-recognizer considers it as a part of segment
             source = source.replace(/(\/:\w+)\?(?=\/|$)/g, "$1")
+            // route-recognizer does not understand path-to-regexp style `:param*`
+            // (zero or more segments), use a splat for one or more segments
+            // and fall back to the plain prefix for zero segments
+            const wildcard = source.match(/\/:(\w+)\*$/)
+            if (wildcard) {
+              const prefix = source.slice(0, source.length - wildcard[0].length)
+              sources.push(`${prefix}/*${wildcard[1]}`)
+              source = prefix
+            }
             sources.push(source)
             let tailMatch
             do {
