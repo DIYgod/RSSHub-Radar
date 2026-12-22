@@ -15,6 +15,18 @@ function getRuleDocsUrl(rule: Rule) {
   return rule.docs
 }
 
+// path-to-regexp style wildcard segments, e.g. /:path*
+const WILDCARD_SEGMENT = /\/:(\w+)\*(?=\/|$)/g
+
+function getWildcardParams(rule: Rule): string[] {
+  return [rule.source]
+    .flat()
+    .filter((source) => typeof source === "string")
+    .flatMap((source) =>
+      Array.from(source.matchAll(WILDCARD_SEGMENT), (match) => match[1]),
+    )
+}
+
 function ruleHandler(rule: Rule, params, url, html, success, fail) {
   const run = () => {
     let resultWithParams
@@ -34,6 +46,16 @@ function ruleHandler(rule: Rule, params, url, html, success, fail) {
       /\/:\w+\{[^}]*\}(?=\/|$)/g,
       (match) => match.replace(/\{[^}]*\}/, ""),
     )
+
+    // a wildcard in the source may match nothing, so it is optional in the target
+    if (typeof rule.target === "string") {
+      for (const name of getWildcardParams(rule)) {
+        resultWithParams = resultWithParams.replace(
+          new RegExp(`/:${name}[*?]?(?=/|$)`, "g"),
+          `/:${name}?`,
+        )
+      }
+    }
 
     if (resultWithParams) {
       // if no :param in resultWithParams, requiredParams will be null
@@ -157,6 +179,15 @@ export function getPageRSSHub(data: {
           oriSources.forEach((source) => {
             // trimming `?` is necessary, since route-recognizer considers it as a part of segment
             source = source.replace(/(\/:\w+)\?(?=\/|$)/g, "$1")
+            // route-recognizer does not understand path-to-regexp style `:param*`
+            // (zero or more segments), use a splat for one or more segments
+            // and fall back to the plain prefix for zero segments
+            const wildcard = source.match(/\/:(\w+)\*$/)
+            if (wildcard) {
+              const prefix = source.slice(0, source.length - wildcard[0].length)
+              sources.push(`${prefix}/*${wildcard[1]}`)
+              source = prefix
+            }
             sources.push(source)
             let tailMatch
             do {
