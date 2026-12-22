@@ -15,6 +15,18 @@ function getRuleDocsUrl(rule: Rule) {
   return rule.docs
 }
 
+// path-to-regexp style wildcard segments, e.g. /:path*
+const WILDCARD_SEGMENT = /\/:(\w+)\*(?=\/|$)/g
+
+function getWildcardParams(rule: Rule): string[] {
+  return [rule.source]
+    .flat()
+    .filter((source) => typeof source === "string")
+    .flatMap((source) =>
+      Array.from(source.matchAll(WILDCARD_SEGMENT), (match) => match[1]),
+    )
+}
+
 function ruleHandler(rule: Rule, params, url, html, success, fail) {
   const run = () => {
     let resultWithParams
@@ -34,6 +46,16 @@ function ruleHandler(rule: Rule, params, url, html, success, fail) {
       /\/:\w+\{[^}]*\}(?=\/|$)/g,
       (match) => match.replace(/\{[^}]*\}/, ""),
     )
+
+    // a wildcard in the source may match nothing, so it is optional in the target
+    if (typeof rule.target === "string") {
+      for (const name of getWildcardParams(rule)) {
+        resultWithParams = resultWithParams.replace(
+          new RegExp(`/:${name}[*?]?(?=/|$)`, "g"),
+          `/:${name}?`,
+        )
+      }
+    }
 
     if (resultWithParams) {
       // if no :param in resultWithParams, requiredParams will be null

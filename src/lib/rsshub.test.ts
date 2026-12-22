@@ -33,8 +33,10 @@ describe("getPageRSSHub with :param* wildcard sources", () => {
   })
 
   it("matches the homepage with an empty param", () => {
-    // the required `:path` stays unfilled, so the target is dropped
-    expect(recognize("https://www.example.com/", ["/:path*"])).toEqual([])
+    // the wildcard may be empty, so `:path` is optional in the target
+    expect(recognize("https://www.example.com/", ["/:path*"])).toEqual([
+      "/example",
+    ])
     // an optional `:path?` in the target is dropped cleanly
     expect(
       recognize("https://www.example.com/", ["/:path*"], "/example/:path?"),
@@ -53,6 +55,29 @@ describe("getPageRSSHub with :param* wildcard sources", () => {
     expect(
       recognize("https://www.example.com/fx57/news", source, target),
     ).toEqual(["/fx57/news"])
+  })
+
+  it.each([
+    ["https://www.example.com/fx57/news", ["/fx57/series/fx57/news"]],
+    ["https://www.example.com/fx57/news/a", ["/fx57/series/fx57/news/a"]],
+    ["https://www.example.com/fx57/news/a/b", ["/fx57/series/fx57/news/a/b"]],
+    ["https://www.example.com/fx57", []],
+  ])("fills a `:param*` wildcard in the target for %s", (url, expected) => {
+    expect(
+      recognize(
+        url,
+        ["/fx57/:section/:path*"],
+        "/fx57/series/fx57/:section/:path*",
+      ),
+    ).toEqual(expected)
+  })
+
+  it.each([
+    ["https://www.example.com/", []],
+    ["https://www.example.com/one", ["/optional/one"]],
+    ["https://www.example.com/one/two", ["/optional/one/two"]],
+  ])("keeps ordinary optional params unchanged for %s", (url, expected) => {
+    expect(recognize(url, ["/:a/:b?"], "/optional/:a/:b?")).toEqual(expected)
   })
 
   it("does not match unrelated prefixes", () => {
